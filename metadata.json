@@ -1,0 +1,6 @@
+{
+  "name": "冒險島 Mini - 楓葉冒險者",
+  "description": "經典《冒險島》（新楓之谷）風格的 HTML5 橫向卷軸動作遊戲，包含暗影巫師、鋼鐵狂暴巨獸、綠水靈王Boss雙階段攻擊、傳奇裝備掉落與經驗升級系統。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
