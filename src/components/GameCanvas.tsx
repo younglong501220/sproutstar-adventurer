@@ -33,7 +33,7 @@ interface GameCanvasProps {
     maxHp: number;
     exp: number;
     maxExp: number;
-    mesos: number;
+    coins: number;
     potions: number;
     gameStats: GameStats;
   }) => void;
@@ -84,7 +84,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     maxHp: 100,
     exp: 0,
     maxExp: 100,
-    mesos: 0,
+    coins: 0,
     minAtk: 18,
     maxAtk: 35,
     potions: 3,
@@ -108,7 +108,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     golemsKilled: 0,
     bossesKilled: 0,
     totalDamageDealt: 0,
-    totalMesosEarned: 0,
+    totalCoinsEarned: 0,
     hasSpecialGear: false,
   });
 
@@ -152,7 +152,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       let h = 28;
       let hp = 60;
       let expReward = 25;
-      let name = '綠水靈';
+      let name = '苔團子';
       let actionTimer = 0;
 
       if (type === 'mushroom') {
@@ -160,13 +160,13 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         h = 34;
         hp = 120;
         expReward = 55;
-        name = '花蘑菇';
+        name = '橡實兵';
       } else if (type === 'pig') {
         w = 38;
         h = 30;
         hp = 95;
         expReward = 40;
-        name = '飄飄豬';
+        name = '長耳跳跳兔';
       } else if (type === 'wraith') {
         // 遠程怪物：暗影巫師
         w = 34;
@@ -184,12 +184,12 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         name = '鋼鐵狂暴巨獸';
         actionTimer = Math.floor(Math.random() * 70) + 90;
       } else if (type === 'boss_slime') {
-        // 遊戲 Boss：狂暴綠水靈王
+        // 遊戲 Boss：狂暴苔石巨像
         w = 72;
         h = 62;
         hp = 1200;
         expReward = 650;
-        name = '狂暴綠水靈王';
+        name = '狂暴苔石巨像';
         actionTimer = 90;
       }
 
@@ -284,7 +284,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   const summonBoss = useCallback(() => {
     const existingBoss = monstersRef.current.find((m) => m.type === 'boss_slime');
     if (existingBoss) {
-      addDamageText(400, 200, '⚠️ 綠水靈王 正在戰場上！', '#f59e0b', '#78350f', true);
+      addDamageText(400, 200, '⚠️ 苔石巨像 正在戰場上！', '#f59e0b', '#78350f', true);
       return;
     }
     spawnMonster('boss_slime', 360, 120);
@@ -297,7 +297,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       timer: 35,
       maxTimer: 35,
     });
-    addDamageText(400, 180, '⚠️ 狂暴綠水靈王 降臨戰場！ ⚠️', '#ef4444', '#450a0a', true, true);
+    addDamageText(400, 180, '⚠️ 狂暴苔石巨像 降臨戰場！ ⚠️', '#ef4444', '#450a0a', true, true);
   }, [spawnMonster, addDamageText]);
 
   // Expose summonBoss to window or external ref
@@ -577,7 +577,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               }
             }
 
-            // Boss Slime (狂暴綠水靈王) AI
+            // Boss Slime (狂暴苔石巨像) AI
             if (m.type === 'boss_slime') {
               // Check Phase 2 Enrage
               if (m.hp <= m.maxHp * 0.5 && !m.isPhase2) {
@@ -591,7 +591,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
                   timer: 35,
                   maxTimer: 35,
                 });
-                addDamageText(m.x + m.w / 2, m.y - 35, '⚠️ 綠水靈王 狂怒暴走 (Phase 2)！ ⚠️', '#ef4444', '#7f1d1d', true, true);
+                addDamageText(m.x + m.w / 2, m.y - 35, '⚠️ 苔石巨像 狂怒暴走 (Phase 2)！ ⚠️', '#ef4444', '#7f1d1d', true, true);
               }
 
               if (m.actionState === 'idle') {
@@ -788,10 +788,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               });
             }
 
-            // Drops (Mesos, Red Potion, and Boss Special Gear)
+            // Drops (Coins, Red Potion, and Boss Special Gear)
             const dropRoll = Math.random();
             if (m.type === 'boss_slime') {
-              // Boss drops special legendary gear, big mesos and potions
+              // Boss drops special legendary gear, big coins and potions
               soundManager.playSpecialItemDrop();
               dropsRef.current.push({
                 id: nextIdRef.current++,
@@ -803,7 +803,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
                 vy: -6,
                 vx: 0,
                 value: 1000,
-                gearName: '楓葉狂暴短刃',
+                gearName: '星芽烈焰短刃',
                 bounceCount: 0,
                 lifeTime: 1800,
               });
@@ -847,7 +847,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
                 bounceCount: 0,
                 lifeTime: 800,
               });
-              addDamageText(m.x + m.w / 2, m.y - 35, '👑 綠水靈王 討伐成功！ 掉落傳奇神器！', '#fde047', '#78350f', true, true);
+              addDamageText(m.x + m.w / 2, m.y - 35, '👑 苔石巨像 討伐成功！ 掉落傳奇神器！', '#fde047', '#78350f', true, true);
             } else if (dropRoll < 0.75) {
               const isPotion = Math.random() < 0.35;
               dropsRef.current.push({
@@ -1010,7 +1010,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           if (checkAABB(player, d)) {
             if (d.type === 'special_gear') {
               player.hasSpecialGear = true;
-              player.specialGearName = d.gearName || '楓葉狂暴短刃';
+              player.specialGearName = d.gearName || '星芽烈焰短刃';
               player.minAtk += 30;
               player.maxAtk += 60;
               player.critRate = 0.5;
@@ -1027,7 +1027,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               addDamageText(
                 player.x + player.w / 2,
                 player.y - 45,
-                '★ 裝備傳奇神器：楓葉狂暴短刃！ 攻擊力+60, 暴擊率50%！ ★',
+                '★ 裝備傳奇神器：星芽烈焰短刃！ 攻擊力+60, 暴擊率50%！ ★',
                 '#facc15',
                 '#78350f',
                 true,
@@ -1036,10 +1036,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               dropsRef.current.splice(i, 1);
               continue;
             } else if (d.type === 'meso' || d.type === 'big_meso') {
-              player.mesos += d.value;
-              gameStatsRef.current.totalMesosEarned += d.value;
+              player.coins += d.value;
+              gameStatsRef.current.totalCoinsEarned += d.value;
               soundManager.playCoin();
-              addDamageText(d.x, d.y - 12, `+${d.value} 楓幣`, '#fde047', '#78350f');
+              addDamageText(d.x, d.y - 12, `+${d.value} 星芽幣`, '#fde047', '#78350f');
             } else if (d.type === 'potion') {
               // Store in potion bag and/or heal if hurt
               player.potions++;
@@ -1088,7 +1088,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
             maxHp: player.maxHp,
             exp: player.exp,
             maxExp: player.maxExp,
-            mesos: player.mesos,
+            coins: player.coins,
             potions: player.potions,
             gameStats: { ...gameStatsRef.current },
           });

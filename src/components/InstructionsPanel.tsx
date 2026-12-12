@@ -11,7 +11,7 @@ export const InstructionsPanel: React.FC = () => {
           <span className="text-amber-400 font-bold">🎮 操作控制說明</span>
           <span className="text-[11px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-400">鍵盤 / 觸控皆支援</span>
         </div>
-        <span className="text-xs text-amber-500/80 font-mono">MAPLESTORY MINI</span>
+        <span className="text-xs text-amber-500/80 font-mono">SPROUTSTAR MINI</span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 my-2 text-xs sm:text-sm">
@@ -41,10 +41,10 @@ export const InstructionsPanel: React.FC = () => {
 
       <div className="mt-2.5 pt-2.5 border-t border-zinc-800/80 space-y-1.5 text-xs text-zinc-400">
         <div>
-          擊倒「<span className="text-emerald-400 font-semibold">綠水靈</span>」、「<span className="text-orange-400 font-semibold">花蘑菇</span>」、「<span className="text-pink-400 font-semibold">飄飄豬</span>」，以及遠程「<span className="text-purple-400 font-semibold">暗影巫師</span>」（發射暗黑法球）與精英「<span className="text-red-400 font-semibold">鋼鐵巨獸</span>」（重踏地震波）獲得經驗值與楓幣！
+          擊倒「<span className="text-emerald-400 font-semibold">苔團子</span>」、「<span className="text-orange-400 font-semibold">橡實兵</span>」、「<span className="text-pink-400 font-semibold">長耳跳跳兔</span>」，以及遠程「<span className="text-purple-400 font-semibold">暗影巫師</span>」（發射暗黑法球）與精英「<span className="text-red-400 font-semibold">鋼鐵巨獸</span>」（重踏地震波）獲得經驗值與星芽幣！
         </div>
         <div className="text-amber-200/90">
-          👑 點擊上方「<span className="text-amber-400 font-bold">召喚 Boss</span>」迎戰「<span className="text-rose-400 font-bold">狂暴綠水靈王</span>」：擁有【狂暴衝鋒】與【泰山壓頂】絕技，半血暴走召喚【天崩流星雨】！擊敗可奪取傳奇神器「<span className="text-yellow-300 font-bold">★ 楓葉狂暴短刃 ★</span>」（攻擊力大增、50% 暴擊率與烈焰刀光）！
+          👑 點擊上方「<span className="text-amber-400 font-bold">召喚 Boss</span>」迎戰「<span className="text-rose-400 font-bold">狂暴苔石巨像</span>」：擁有【狂暴衝鋒】與【泰山壓頂】絕技，半血暴走召喚【天崩流星雨】！擊敗可奪取傳奇神器「<span className="text-yellow-300 font-bold">★ 星芽烈焰短刃 ★</span>」（攻擊力大增、50% 暴擊率與烈焰刀光）！
         </div>
         <div className="flex flex-wrap items-center gap-3 text-amber-300/90 text-[11px] pt-1">
           <span>✨ 滿 100% EXP 觸發 Level Up</span>

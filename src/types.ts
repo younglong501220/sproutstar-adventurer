@@ -34,7 +34,7 @@ export interface Player {
   maxHp: number;
   exp: number;
   maxExp: number;
-  mesos: number;
+  coins: number;
   minAtk: number;
   maxAtk: number;
   potions: number;
@@ -137,6 +137,6 @@ export interface GameStats {
   golemsKilled: number;
   bossesKilled: number;
   totalDamageDealt: number;
-  totalMesosEarned: number;
+  totalCoinsEarned: number;
   hasSpecialGear: boolean;
 }

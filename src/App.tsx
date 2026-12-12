@@ -23,7 +23,7 @@ export default function App() {
     maxHp: 100,
     exp: 0,
     maxExp: 100,
-    mesos: 0,
+    coins: 0,
     potions: 3,
   });
 
@@ -33,7 +33,7 @@ export default function App() {
     pigsKilled: 0,
     bossesKilled: 0,
     totalDamageDealt: 0,
-    totalMesosEarned: 0,
+    totalCoinsEarned: 0,
   });
 
   // Touch action state for mobile
@@ -52,7 +52,7 @@ export default function App() {
       maxHp: number;
       exp: number;
       maxExp: number;
-      mesos: number;
+      coins: number;
       potions: number;
       gameStats: GameStats;
     }) => {
@@ -62,7 +62,7 @@ export default function App() {
         maxHp: stats.maxHp,
         exp: stats.exp,
         maxExp: stats.maxExp,
-        mesos: stats.mesos,
+        coins: stats.coins,
         potions: stats.potions,
       });
       setGameStats(stats.gameStats);
@@ -98,7 +98,7 @@ export default function App() {
           onSummonBoss={handleSummonBoss}
           onOpenStats={() => setIsStatsOpen(true)}
           level={playerInfo.level}
-          mesos={playerInfo.mesos}
+          coins={playerInfo.coins}
         />
 
         {/* Canvas Game Arena */}
@@ -127,7 +127,7 @@ export default function App() {
         level={playerInfo.level}
         hp={playerInfo.hp}
         maxHp={playerInfo.maxHp}
-        mesos={playerInfo.mesos}
+        coins={playerInfo.coins}
         exp={playerInfo.exp}
         maxExp={playerInfo.maxExp}
       />

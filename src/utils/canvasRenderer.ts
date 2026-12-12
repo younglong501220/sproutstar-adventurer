@@ -57,7 +57,7 @@ export function drawGameScene(
   // 3. Projectiles (Magic orbs, shockwaves, falling rocks)
   drawProjectiles(ctx, projectiles, gameTime);
 
-  // 4. Drops (Mesos, Potions & Special Equipment)
+  // 4. Drops (Coins, Potions & Special Equipment)
   drops.forEach(d => drawDropItem(ctx, d, gameTime));
 
   // 5. Monsters
@@ -78,7 +78,7 @@ export function drawGameScene(
     drawBossHUD(ctx, width, boss);
   }
 
-  // 10. Classic Maple Bottom Status Bar
+  // 10. Bottom status bar
   drawStatusBar(ctx, width, height, player);
 }
 
@@ -95,7 +95,7 @@ function drawCloud(ctx: CanvasRenderingContext2D, x: number, y: number, r: numbe
 
 function drawBackgroundFoliage(ctx: CanvasRenderingContext2D, width: number, height: number) {
   ctx.save();
-  // Small Henesys-style wooden fence in background
+  // Small wooden fence in background
   ctx.strokeStyle = '#a27b5c';
   ctx.lineWidth = 3;
   for (let x = 60; x < 240; x += 18) {
@@ -152,7 +152,7 @@ function drawPlatform(ctx: CanvasRenderingContext2D, p: Platform) {
   ctx.fillStyle = '#86efac';
   ctx.fillRect(p.x, p.y, p.w, 2);
 
-  // Iconic Maple zigzag sawtooth grass fringes
+  // Zigzag grass fringes
   ctx.fillStyle = '#22c55e';
   const step = 14;
   for (let x = p.x; x < p.x + p.w; x += step) {
@@ -259,7 +259,7 @@ function drawDropItem(ctx: CanvasRenderingContext2D, d: DropItem, gameTime: numb
     ctx.lineWidth = 1;
     ctx.strokeRect(px + 3, py, 6, 3);
   } else if (d.type === 'special_gear') {
-    // Legendary Drop: Maple Berserk Dagger in Golden Pillar of Light
+    // Legendary drop: flame dagger in a golden pillar of light
     const cx = d.x + d.w / 2;
     const cy = drawY + d.h / 2;
 
@@ -286,7 +286,7 @@ function drawDropItem(ctx: CanvasRenderingContext2D, d: DropItem, gameTime: numb
     // Golden / Crimson Blade
     ctx.fillStyle = '#f59e0b';
     ctx.fillRect(-2, -14, 4, 16);
-    // Red Maple Flame Edge
+    // Red flame edge
     ctx.fillStyle = '#dc2626';
     ctx.beginPath();
     ctx.moveTo(0, -18);
@@ -312,8 +312,8 @@ function drawDropItem(ctx: CanvasRenderingContext2D, d: DropItem, gameTime: numb
     ctx.textAlign = 'center';
     ctx.strokeStyle = '#78350f';
     ctx.lineWidth = 2.5;
-    ctx.strokeText('★ 楓葉狂暴短刃 ★', cx, cy - 24);
-    ctx.fillText('★ 楓葉狂暴短刃 ★', cx, cy - 24);
+    ctx.strokeText('★ 星芽烈焰短刃 ★', cx, cy - 24);
+    ctx.fillText('★ 星芽烈焰短刃 ★', cx, cy - 24);
   }
   ctx.restore();
 }
@@ -479,333 +479,144 @@ function drawMonster(ctx: CanvasRenderingContext2D, m: Monster, gameTime: number
   const bottomY = m.y + m.h;
 
   if (m.type === 'slime') {
-    // Green Slime (綠水靈)
-    // Dynamic squish factor based on jumping or landing
+    // Moss puff (苔團子): a fuzzy clump of moss with sleepy line eyes
     let squishX = 1;
     let squishY = 1;
     if (!m.grounded) {
-      squishX = 0.88;
-      squishY = 1.15;
+      squishX = 0.9;
+      squishY = 1.12;
     } else if (m.jumpCooldown < 15) {
-      squishX = 1.18;
-      squishY = 0.82;
+      squishX = 1.15;
+      squishY = 0.85;
     }
-
     const rw = (m.w / 2) * squishX;
     const rh = (m.h / 2) * squishY;
     const cy = bottomY - rh;
 
-    // Jelly Body (Translucent Emerald Green)
-    const jellyGrad = ctx.createRadialGradient(cx - 3, cy - 3, 2, cx, cy, rw);
-    jellyGrad.addColorStop(0, '#bbf7d0');
-    jellyGrad.addColorStop(0.35, '#4ade80');
-    jellyGrad.addColorStop(0.85, '#16a34a');
-    jellyGrad.addColorStop(1, '#15803d');
-
-    ctx.fillStyle = jellyGrad;
-    ctx.beginPath();
-    // Drop / teardrop dome shape
-    ctx.ellipse(cx, cy + 2, rw, rh - 2, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = '#14532d';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // Gelatinous Gloss Highlight
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
-    ctx.beginPath();
-    ctx.ellipse(cx - rw * 0.4, cy - rh * 0.35, rw * 0.28, rh * 0.2, -0.3, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Cute Black Eyes with White Sparkle
-    const eyeSpacing = 6 * squishX;
-    const eyeY = cy - 1;
-    [cx - eyeSpacing, cx + eyeSpacing].forEach(ex => {
-      ctx.fillStyle = '#0f172a';
+    // Fuzzy body made of overlapping tufts
+    ctx.fillStyle = '#4d7c0f';
+    const tufts = [[-0.55, 0.15, 0.5], [0.55, 0.15, 0.5], [0, -0.35, 0.55], [-0.3, -0.2, 0.45], [0.3, -0.2, 0.45], [0, 0.2, 0.7]];
+    tufts.forEach(([dx, dy, r]) => {
       ctx.beginPath();
-      ctx.ellipse(ex, eyeY, 2, 3, 0, 0, Math.PI * 2);
+      ctx.arc(cx + dx * rw, cy + dy * rh, r * rw, 0, Math.PI * 2);
       ctx.fill();
-      // White iris twinkle
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(ex - 1, eyeY - 2, 1.2, 1.2);
     });
-
-    // Rosy Blush
-    ctx.fillStyle = 'rgba(244, 63, 94, 0.35)';
+    ctx.fillStyle = '#65a30d';
     ctx.beginPath();
-    ctx.arc(cx - eyeSpacing - 4, eyeY + 3, 2, 0, Math.PI * 2);
-    ctx.arc(cx + eyeSpacing + 4, eyeY + 3, 2, 0, Math.PI * 2);
+    ctx.ellipse(cx, cy + rh * 0.1, rw * 0.75, rh * 0.6, 0, 0, Math.PI * 2);
     ctx.fill();
-
-    // Sprout Stem & Little Leaves on top
-    const stemX = cx;
-    const stemY = cy - rh + 3;
-    ctx.fillStyle = '#15803d';
-    ctx.fillRect(stemX - 1, stemY - 5, 2, 5);
-
-    // Left leaf
+    // Tiny white flower
+    ctx.fillStyle = '#fef9c3';
     ctx.beginPath();
-    ctx.ellipse(stemX - 4, stemY - 6, 4, 2, -0.4, 0, Math.PI * 2);
+    ctx.arc(cx + rw * 0.45, cy - rh * 0.55, 2.2, 0, Math.PI * 2);
     ctx.fill();
-    // Right leaf
+    // Sleepy line eyes
+    ctx.strokeStyle = '#1a2e05';
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.ellipse(stemX + 4, stemY - 6, 4, 2, 0.4, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.moveTo(cx - 8, cy);
+    ctx.lineTo(cx - 3, cy);
+    ctx.moveTo(cx + 3, cy);
+    ctx.lineTo(cx + 8, cy);
+    ctx.stroke();
 
   } else if (m.type === 'mushroom') {
-    // Orange Mushroom (花蘑菇)
+    // Acorn soldier (橡實兵): acorn body, knit cap and a twig spear
     const mw = m.w;
-    const mh = m.h;
-
-    // Stem (Stalk)
-    ctx.fillStyle = '#fef3c7';
+    // Feet
+    ctx.fillStyle = '#78350f';
+    ctx.fillRect(cx - 7, bottomY - 4, 5, 4);
+    ctx.fillRect(cx + 2, bottomY - 4, 5, 4);
+    // Acorn body
+    ctx.fillStyle = '#b45309';
     ctx.beginPath();
-    ctx.roundRect(cx - 7, bottomY - 14, 14, 14, 4);
+    ctx.ellipse(cx, bottomY - 13, mw * 0.36, 11, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = '#d97706';
+    ctx.strokeStyle = '#78350f';
     ctx.lineWidth = 1.2;
     ctx.stroke();
-
-    // Cap (Orange Mushroom Dome)
-    const capGrad = ctx.createRadialGradient(cx - 4, m.y + 10, 3, cx, m.y + 14, mw * 0.55);
-    capGrad.addColorStop(0, '#fb923c');
-    capGrad.addColorStop(0.5, '#ea580c');
-    capGrad.addColorStop(1, '#c2410c');
-
-    ctx.fillStyle = capGrad;
+    // Textured cap
+    ctx.fillStyle = '#713f12';
     ctx.beginPath();
-    ctx.arc(cx, m.y + 16, mw * 0.48, Math.PI, 0);
+    ctx.ellipse(cx, bottomY - 22, mw * 0.4, 7, 0, Math.PI, 0);
     ctx.fill();
-
-    ctx.strokeStyle = '#7c2d12';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // White Dots on Cap
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.arc(cx - 8, m.y + 8, 3.2, 0, Math.PI * 2);
-    ctx.arc(cx + 8, m.y + 9, 3.8, 0, Math.PI * 2);
-    ctx.arc(cx, m.y + 4, 2.5, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Eyes on Stem
+    ctx.fillStyle = '#a16207';
+    for (let i = -2; i <= 2; i++) ctx.fillRect(cx + i * 5 - 1, bottomY - 26, 2, 2);
+    ctx.fillStyle = '#422006';
+    ctx.fillRect(cx - 1, bottomY - 33, 2, 5);
+    // Eyes
     ctx.fillStyle = '#0f172a';
-    ctx.fillRect(cx - 5, bottomY - 10, 2, 4);
-    ctx.fillRect(cx + 3, bottomY - 10, 2, 4);
+    ctx.fillRect(cx - 5, bottomY - 15, 2, 3);
+    ctx.fillRect(cx + 3, bottomY - 15, 2, 3);
+    // Twig spear
+    const dir = m.facing === 'right' ? 1 : -1;
+    ctx.strokeStyle = '#92400e';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx + dir * 10, bottomY - 4);
+    ctx.lineTo(cx + dir * 14, bottomY - 30);
+    ctx.stroke();
+    ctx.fillStyle = '#d6d3d1';
+    ctx.beginPath();
+    ctx.moveTo(cx + dir * 14, bottomY - 36);
+    ctx.lineTo(cx + dir * 11, bottomY - 29);
+    ctx.lineTo(cx + dir * 17, bottomY - 29);
+    ctx.closePath();
+    ctx.fill();
 
   } else if (m.type === 'pig') {
-    // Ribbon Pig (飄飄豬 / 緞帶肥豬)
+    // Long-eared hopper bunny (長耳跳跳兔)
     const pw = m.w;
     const ph = m.h;
-
-    // Pink Body
-    ctx.fillStyle = '#f472b6';
+    const dir = m.facing === 'right' ? 1 : -1;
+    const hop = m.grounded ? 0 : -2;
+    const bodyCy = bottomY - ph * 0.38 + hop;
+    // Body
+    ctx.fillStyle = '#d6b48a';
     ctx.beginPath();
-    ctx.ellipse(cx, bottomY - ph * 0.45, pw * 0.46, ph * 0.42, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, bodyCy, pw * 0.42, ph * 0.34, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = '#be185d';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // Snout
+    // Cotton tail
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(cx - dir * pw * 0.42, bodyCy - 2, 4, 0, Math.PI * 2);
+    ctx.fill();
+    // Head
+    const hx = cx + dir * pw * 0.28;
+    const hy = bodyCy - ph * 0.26;
+    ctx.fillStyle = '#d6b48a';
+    ctx.beginPath();
+    ctx.arc(hx, hy, ph * 0.22, 0, Math.PI * 2);
+    ctx.fill();
+    // Tall ears
+    ctx.beginPath();
+    ctx.ellipse(hx - dir * 3, hy - ph * 0.42, 3, ph * 0.22, -dir * 0.15, 0, Math.PI * 2);
+    ctx.ellipse(hx + dir * 3, hy - ph * 0.4, 3, ph * 0.2, dir * 0.25, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = '#fbcfe8';
     ctx.beginPath();
-    ctx.ellipse(m.facing === 'right' ? cx + 6 : cx - 6, bottomY - ph * 0.42, 5, 4, 0, 0, Math.PI * 2);
+    ctx.ellipse(hx - dir * 3, hy - ph * 0.42, 1.4, ph * 0.15, -dir * 0.15, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#be185d';
-    ctx.fillRect(m.facing === 'right' ? cx + 4 : cx - 8, bottomY - ph * 0.44, 1.5, 2);
-    ctx.fillRect(m.facing === 'right' ? cx + 7 : cx - 5, bottomY - ph * 0.44, 1.5, 2);
-
-    // Eye
-    ctx.fillStyle = '#1e1b4b';
-    ctx.fillRect(m.facing === 'right' ? cx + 2 : cx - 4, bottomY - ph * 0.58, 2, 3);
-
-    // Red Ribbon on Back!
-    ctx.fillStyle = '#dc2626';
+    // Eye and nose
+    ctx.fillStyle = '#0f172a';
     ctx.beginPath();
-    ctx.arc(cx, bottomY - ph * 0.78, 4, 0, Math.PI * 2);
+    ctx.arc(hx + dir * 3, hy - 1, 1.6, 0, Math.PI * 2);
     ctx.fill();
+    ctx.fillStyle = '#f472b6';
     ctx.beginPath();
-    ctx.moveTo(cx, bottomY - ph * 0.78);
-    ctx.lineTo(cx - 6, bottomY - ph * 0.88);
-    ctx.lineTo(cx + 6, bottomY - ph * 0.88);
+    ctx.arc(hx + dir * ph * 0.2, hy + 2, 1.4, 0, Math.PI * 2);
     ctx.fill();
-
-  } else if (m.type === 'wraith') {
-    // 遠程暗影巫師 (Wraith / Shadow Mage)
-    const ww = m.w;
-    const wh = m.h;
-    const floatOffset = Math.sin(gameTime * 0.08 + m.id) * 4;
-    const wy = m.y + floatOffset;
-    const wcy = wy + wh * 0.45;
-
-    // Dark mysterious shadow mist beneath
-    ctx.fillStyle = 'rgba(88, 28, 135, 0.45)';
-    ctx.beginPath();
-    ctx.ellipse(cx, wy + wh - 2, 16, 5, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Violet Robe Body
-    const robeGrad = ctx.createLinearGradient(cx, wy + 10, cx, wy + wh);
-    robeGrad.addColorStop(0, '#581c87');
-    robeGrad.addColorStop(0.6, '#3b0764');
-    robeGrad.addColorStop(1, '#1e1b4b');
-    ctx.fillStyle = robeGrad;
-    ctx.beginPath();
-    ctx.moveTo(cx, wy + 12);
-    ctx.lineTo(cx - ww * 0.44, wy + wh - 4);
-    ctx.quadraticCurveTo(cx, wy + wh + 2, cx + ww * 0.44, wy + wh - 4);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = '#c084fc';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // Gold trim on Robe
-    ctx.strokeStyle = '#facc15';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(cx, wy + 16);
-    ctx.lineTo(cx, wy + wh - 2);
-    ctx.stroke();
-
-    // Wizard Hat
-    ctx.fillStyle = '#4c1d95';
-    ctx.beginPath();
-    ctx.moveTo(cx, wy - 8); // hat tip
-    ctx.lineTo(cx - 16, wy + 12);
-    ctx.lineTo(cx + 16, wy + 12);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = '#7e22ce';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // Hat Brim & Gold Buckle
-    ctx.fillStyle = '#6b21a8';
-    ctx.beginPath();
-    ctx.ellipse(cx, wy + 12, 18, 4, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#facc15';
-    ctx.fillRect(cx - 3, wy + 9, 6, 4);
-
-    // Glowing Crimson Magic Eyes (floating in cowl darkness)
-    const eyeSpacing = 4;
-    const lookDir = m.facing === 'right' ? 2 : -2;
-    [cx - eyeSpacing + lookDir, cx + eyeSpacing + lookDir].forEach(ex => {
-      ctx.fillStyle = '#ef4444';
-      ctx.beginPath();
-      ctx.arc(ex, wy + 17, 2.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#fef08a';
-      ctx.fillRect(ex - 0.7, wy + 16.3, 1.4, 1.4);
-    });
-
-    // Magic Casting Circle (when charging magic attack)
-    if (m.actionState === 'casting') {
-      ctx.save();
-      const castX = m.facing === 'right' ? cx + 22 : cx - 22;
-      const castY = wcy;
-      ctx.strokeStyle = '#e879f9';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(castX, castY, 12, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Rotating Rune Sparks
-      for (let a = 0; a < 4; a++) {
-        const rad = a * (Math.PI / 2) + gameTime * 0.15;
-        ctx.fillStyle = '#f472b6';
-        ctx.fillRect(castX + Math.cos(rad) * 9 - 1.5, castY + Math.sin(rad) * 9 - 1.5, 3, 3);
-      }
-      ctx.restore();
-    }
-
-  } else if (m.type === 'golem') {
-    // 鋼鐵狂暴巨獸 (Armored Golem / Heavy Iron Beast)
-    const gw = m.w;
-    const gh = m.h;
-
-    // Heavy Shadow
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
-    ctx.beginPath();
-    ctx.ellipse(cx, bottomY - 2, gw * 0.48, 6, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Heavy Steel Body with metallic gradient
-    const ironGrad = ctx.createLinearGradient(cx, m.y, cx, bottomY);
-    ironGrad.addColorStop(0, '#64748b');
-    ironGrad.addColorStop(0.3, '#475569');
-    ironGrad.addColorStop(0.8, '#1e293b');
-    ironGrad.addColorStop(1, '#0f172a');
-
-    ctx.fillStyle = ironGrad;
-    ctx.beginPath();
-    ctx.roundRect(cx - gw * 0.45, bottomY - gh * 0.85, gw * 0.9, gh * 0.8, 8);
-    ctx.fill();
-    ctx.strokeStyle = '#0f172a';
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-
-    // Steel Armor Plates & Rivets
-    ctx.fillStyle = '#94a3b8';
-    ctx.fillRect(cx - gw * 0.35, bottomY - gh * 0.75, gw * 0.7, 5);
-    ctx.fillStyle = '#cbd5e1';
-    [-12, 0, 12].forEach(rx => {
-      ctx.beginPath();
-      ctx.arc(cx + rx, bottomY - gh * 0.72, 1.8, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    // Spiked Armor Shoulder / Back Spikes
-    ctx.fillStyle = '#334155';
-    const spikeY = bottomY - gh * 0.86;
-    [-14, -4, 6, 16].forEach(sx => {
-      ctx.beginPath();
-      ctx.moveTo(cx + sx - 3, spikeY);
-      ctx.lineTo(cx + sx, spikeY - 7);
-      ctx.lineTo(cx + sx + 3, spikeY);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = '#1e293b';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    });
-
-    // Glowing Red Visor / Fierce Eyes
-    const eyeOffsetX = m.facing === 'right' ? 8 : -14;
-    ctx.fillStyle = '#ef4444';
-    ctx.fillRect(cx + eyeOffsetX, bottomY - gh * 0.55, 9, 3.5);
-    ctx.fillStyle = '#fca5a5';
-    ctx.fillRect(cx + eyeOffsetX + (m.facing === 'right' ? 5 : 1), bottomY - gh * 0.55, 3, 3.5);
-
-    // Horns / Tusks
-    ctx.fillStyle = '#e2e8f0';
-    const tuskX = m.facing === 'right' ? cx + gw * 0.35 : cx - gw * 0.35;
-    ctx.beginPath();
-    ctx.moveTo(tuskX, bottomY - gh * 0.4);
-    ctx.lineTo(m.facing === 'right' ? tuskX + 8 : tuskX - 8, bottomY - gh * 0.52);
-    ctx.lineTo(tuskX, bottomY - gh * 0.32);
-    ctx.closePath();
-    ctx.fill();
-
-    // Stomping Action Visual Indicator
-    if (m.actionState === 'stomping') {
-      ctx.fillStyle = '#facc15';
-      ctx.font = 'bold 12px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('⚡ 震地蓄力！', cx, m.y - 14);
-    }
+    // Feet
+    ctx.fillStyle = '#b08a5e';
+    ctx.fillRect(cx - pw * 0.3, bottomY - 4, 8, 4);
+    ctx.fillRect(cx + pw * 0.1, bottomY - 4, 8, 4);
 
   } else if (m.type === 'boss_slime') {
-    // King Slime (綠水靈王) - Large with Golden Crown & Phase 2 Rage
+    // Moss golem (苔石巨像): a mossy boulder giant with a flower wreath
     const rw = m.w / 2;
     const rh = m.h / 2;
     const cy = bottomY - rh;
 
-    // Phase 2 Flaming rage aura
     if (m.isPhase2) {
       ctx.save();
       for (let p = 0; p < 8; p++) {
@@ -820,13 +631,11 @@ function drawMonster(ctx: CanvasRenderingContext2D, m: Monster, gameTime: number
       ctx.restore();
     }
 
-    // Charging dash warning laser line along ground
     if (m.actionState === 'charging') {
       ctx.fillStyle = '#ef4444';
       ctx.font = 'bold 13px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('⚠️ 狂暴衝鋒！', cx, m.y - 20);
-
       const dir = m.facing === 'right' ? 1 : -1;
       const beamGrad = ctx.createLinearGradient(cx, cy, cx + dir * 280, cy);
       beamGrad.addColorStop(0, 'rgba(239, 68, 68, 0.7)');
@@ -835,59 +644,59 @@ function drawMonster(ctx: CanvasRenderingContext2D, m: Monster, gameTime: number
       ctx.fillRect(dir > 0 ? cx : cx - 280, cy - 6, 280, 12);
     }
 
-    // Slime Gel Body
-    const jellyGrad = ctx.createRadialGradient(cx - 5, cy - 5, 4, cx, cy, rw);
-    if (m.isPhase2) {
-      jellyGrad.addColorStop(0, '#fef08a');
-      jellyGrad.addColorStop(0.3, '#f97316');
-      jellyGrad.addColorStop(0.85, '#dc2626');
-      jellyGrad.addColorStop(1, '#450a0a');
-    } else {
-      jellyGrad.addColorStop(0, '#dcfce7');
-      jellyGrad.addColorStop(0.3, '#4ade80');
-      jellyGrad.addColorStop(0.85, '#15803d');
-      jellyGrad.addColorStop(1, '#052e16');
-    }
-
-    ctx.fillStyle = jellyGrad;
+    // Stone arms
+    ctx.fillStyle = m.isPhase2 ? '#57534e' : '#78716c';
     ctx.beginPath();
-    ctx.ellipse(cx, cy, rw, rh, 0, 0, Math.PI * 2);
+    ctx.roundRect(cx - rw - 8, cy - 4, 14, rh, 5);
+    ctx.roundRect(cx + rw - 6, cy - 4, 14, rh, 5);
     ctx.fill();
-    ctx.strokeStyle = m.isPhase2 ? '#7f1d1d' : '#052e16';
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-
-    // Golden Crown on King Slime
-    ctx.fillStyle = '#facc15';
+    // Boulder body (blocky silhouette)
+    ctx.fillStyle = m.isPhase2 ? '#44403c' : '#a8a29e';
     ctx.beginPath();
-    const crownY = cy - rh - 2;
-    ctx.moveTo(cx - 16, crownY + 8);
-    ctx.lineTo(cx - 16, crownY - 6);
-    ctx.lineTo(cx - 8, crownY + 2);
-    ctx.lineTo(cx, crownY - 10);
-    ctx.lineTo(cx + 8, crownY + 2);
-    ctx.lineTo(cx + 16, crownY - 6);
-    ctx.lineTo(cx + 16, crownY + 8);
+    ctx.moveTo(cx - rw, bottomY);
+    ctx.lineTo(cx - rw, cy - rh * 0.3);
+    ctx.lineTo(cx - rw * 0.6, cy - rh);
+    ctx.lineTo(cx + rw * 0.5, cy - rh);
+    ctx.lineTo(cx + rw, cy - rh * 0.4);
+    ctx.lineTo(cx + rw, bottomY);
     ctx.closePath();
     ctx.fill();
-    ctx.strokeStyle = '#a16207';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#292524';
+    ctx.lineWidth = 2.5;
     ctx.stroke();
-
-    // Crown Ruby Gem
-    ctx.fillStyle = '#ef4444';
+    // Cracks (glowing in phase 2)
+    ctx.strokeStyle = m.isPhase2 ? '#f97316' : '#57534e';
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(cx, crownY + 3, 3, 0, Math.PI * 2);
+    ctx.moveTo(cx - rw * 0.5, cy + rh * 0.2);
+    ctx.lineTo(cx - rw * 0.2, cy + rh * 0.5);
+    ctx.lineTo(cx - rw * 0.3, cy + rh * 0.8);
+    ctx.moveTo(cx + rw * 0.4, cy);
+    ctx.lineTo(cx + rw * 0.6, cy + rh * 0.4);
+    ctx.stroke();
+    // Moss blanket on top
+    ctx.fillStyle = '#4d7c0f';
+    ctx.beginPath();
+    ctx.moveTo(cx - rw * 0.62, cy - rh + 2);
+    ctx.lineTo(cx + rw * 0.52, cy - rh + 2);
+    ctx.lineTo(cx + rw * 0.9, cy - rh * 0.4);
+    ctx.lineTo(cx + rw * 0.5, cy - rh * 0.5);
+    ctx.lineTo(cx, cy - rh * 0.6);
+    ctx.lineTo(cx - rw * 0.5, cy - rh * 0.45);
+    ctx.lineTo(cx - rw * 0.95, cy - rh * 0.3);
+    ctx.closePath();
     ctx.fill();
-
-    // Big Eyes
-    [cx - 10, cx + 10].forEach(ex => {
-      ctx.fillStyle = m.isPhase2 ? '#7f1d1d' : '#022c22';
+    // Flower wreath
+    ['#f472b6', '#fde047', '#ffffff', '#f472b6', '#fde047'].forEach((c, i) => {
+      ctx.fillStyle = c;
       ctx.beginPath();
-      ctx.ellipse(ex, cy - 2, 4, 6, 0, 0, Math.PI * 2);
+      ctx.arc(cx - rw * 0.4 + i * rw * 0.2, cy - rh + 1, 3.2, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = m.isPhase2 ? '#fca5a5' : '#ffffff';
-      ctx.fillRect(ex - 2, cy - 5, 2.5, 2.5);
+    });
+    // Glowing eyes
+    [cx - 11, cx + 11].forEach(ex => {
+      ctx.fillStyle = m.isPhase2 ? '#fb923c' : '#bef264';
+      ctx.fillRect(ex - 4, cy - 4, 8, 5);
     });
   }
 
@@ -1001,22 +810,34 @@ function drawPlayer(ctx: CanvasRenderingContext2D, player: Player, gameTime: num
   ctx.arc(isRight ? headX + 7 : headX - 7, headY + 4, 2.5, 0, Math.PI * 2);
   ctx.fill();
 
-  // 4. Iconic Maple Adventurer Red Beanie / Hat
-  ctx.fillStyle = '#dc2626';
+  // 4. Teal adventurer bandana with a star badge
+  ctx.fillStyle = '#0f766e';
   ctx.beginPath();
-  ctx.arc(headX, headY - 3, 14, Math.PI, 0);
+  ctx.arc(headX, headY - 3, 13, Math.PI, 0);
   ctx.fill();
-
-  // Hat Rim
-  ctx.fillStyle = '#b91c1c';
+  ctx.fillStyle = '#115e59';
   ctx.beginPath();
-  ctx.roundRect(headX - 15, headY - 4, 30, 5, 2);
+  ctx.roundRect(headX - 14, headY - 5, 28, 4, 2);
   ctx.fill();
-
-  // Golden Maple Leaf Emblem on Hat!
-  ctx.fillStyle = '#fbbf24';
+  // Bandana knot tails
+  const tailX = isRight ? headX - 13 : headX + 13;
+  const tailDir = isRight ? -1 : 1;
+  ctx.fillStyle = '#0f766e';
   ctx.beginPath();
-  ctx.arc(headX, headY - 7, 3, 0, Math.PI * 2);
+  ctx.moveTo(tailX, headY - 4);
+  ctx.lineTo(tailX + tailDir * 9, headY - 1);
+  ctx.lineTo(tailX + tailDir * 7, headY + 3);
+  ctx.closePath();
+  ctx.fill();
+  // Star badge
+  ctx.fillStyle = '#fde047';
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 === 0 ? 3.4 : 1.4;
+    const ang = -Math.PI / 2 + (i * Math.PI) / 5;
+    ctx.lineTo(headX + Math.cos(ang) * r, headY - 9 + Math.sin(ang) * r);
+  }
+  ctx.closePath();
   ctx.fill();
 
   // 5. Weapon / Dagger
@@ -1082,7 +903,7 @@ function drawVisualEffect(ctx: CanvasRenderingContext2D, eff: VisualEffect, game
   const progress = 1 - eff.timer / eff.maxTimer;
 
   if (eff.type === 'slash') {
-    // Crescent Blade Slash Wave (Maple Double Stab / Power Strike style)
+    // Crescent Blade Slash Wave 
     const isRight = eff.facing === 'right';
     const radius = 28 + progress * 8;
 
@@ -1152,7 +973,7 @@ function drawVisualEffect(ctx: CanvasRenderingContext2D, eff: VisualEffect, game
     }
 
   } else if (eff.type === 'level_up') {
-    // Magnificent Maple Level Up Golden Beam & Wings!
+    // Level-up golden beam
     const alpha = Math.sin((eff.timer / eff.maxTimer) * Math.PI);
     
     // Golden vertical light beam
@@ -1202,7 +1023,7 @@ function drawFloatingText(ctx: CanvasRenderingContext2D, txt: FloatingText) {
     ctx.strokeText(txt.text, 0, 0);
     ctx.fillText(txt.text, 0, 0);
   } else {
-    // Authentic Maple Bold Damage Numbers
+    // Bold damage numbers
     ctx.font = `bold ${txt.isCrit ? '24px' : '20px'} "Chakra Petch", "Impact", Arial`;
     ctx.textAlign = 'center';
     
@@ -1253,9 +1074,9 @@ function drawStatusBar(
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = '11px sans-serif';
-  ctx.fillText('楓葉冒險家', 14, barY + 32);
+  ctx.fillText('星芽冒險者', 14, barY + 32);
 
-  // 3. Mesos Counter with Coin Icon
+  // 3. Coin counter with icon
   ctx.fillStyle = '#fbbf24';
   ctx.beginPath();
   ctx.arc(102, barY + 22, 6, 0, Math.PI * 2);
@@ -1266,7 +1087,7 @@ function drawStatusBar(
 
   ctx.font = 'bold 13px "Chakra Petch", sans-serif';
   ctx.fillStyle = '#fef08a';
-  ctx.fillText(`${player.mesos.toLocaleString()} 楓幣`, 114, barY + 22);
+  ctx.fillText(`${player.coins.toLocaleString()} 星芽幣`, 114, barY + 22);
 
   // 4. HP Bar Gauge
   const hpBarX = 230;

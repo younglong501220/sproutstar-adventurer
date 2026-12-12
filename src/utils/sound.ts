@@ -1,4 +1,4 @@
-// Web Audio API Retro Sound Effects for Maple-style game
+// Web Audio API Retro Sound Effects for Sproutstar Adventurer
 class SoundManager {
   private ctx: AudioContext | null = null;
   private enabled: boolean = true;

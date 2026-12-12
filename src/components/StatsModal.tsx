@@ -9,7 +9,7 @@ interface StatsModalProps {
   level: number;
   hp: number;
   maxHp: number;
-  mesos: number;
+  coins: number;
   exp: number;
   maxExp: number;
 }
@@ -21,7 +21,7 @@ export const StatsModal: React.FC<StatsModalProps> = ({
   level,
   hp,
   maxHp,
-  mesos,
+  coins,
   exp,
   maxExp,
 }) => {
@@ -42,7 +42,7 @@ export const StatsModal: React.FC<StatsModalProps> = ({
         <div className="flex items-center justify-between pb-3 border-b border-zinc-700">
           <div className="flex items-center gap-2">
             <Trophy className="w-5 h-5 text-amber-400" />
-            <h2 className="font-bold text-base text-amber-200">楓葉冒險者 · 冒險戰報</h2>
+            <h2 className="font-bold text-base text-amber-200">星芽冒險者 · 冒險戰報</h2>
           </div>
           <button
             id="btn-close-stats"
@@ -84,7 +84,7 @@ export const StatsModal: React.FC<StatsModalProps> = ({
             <div className="flex items-center justify-between py-1.5">
               <span className="text-zinc-400 flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                擊殺綠水靈
+                擊殺苔團子
               </span>
               <span className="font-bold text-zinc-200 font-mono">{stats.slimesKilled} 隻</span>
             </div>
@@ -92,7 +92,7 @@ export const StatsModal: React.FC<StatsModalProps> = ({
             <div className="flex items-center justify-between py-1.5">
               <span className="text-zinc-400 flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-orange-400" />
-                擊殺花蘑菇
+                擊殺橡實兵
               </span>
               <span className="font-bold text-zinc-200 font-mono">{stats.mushroomsKilled} 隻</span>
             </div>
@@ -100,7 +100,7 @@ export const StatsModal: React.FC<StatsModalProps> = ({
             <div className="flex items-center justify-between py-1.5">
               <span className="text-zinc-400 flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-pink-400" />
-                擊殺飄飄豬
+                擊殺長耳跳跳兔
               </span>
               <span className="font-bold text-zinc-200 font-mono">{stats.pigsKilled} 隻</span>
             </div>
@@ -124,7 +124,7 @@ export const StatsModal: React.FC<StatsModalProps> = ({
             <div className="flex items-center justify-between py-1.5">
               <span className="text-amber-300 font-medium flex items-center gap-1.5">
                 <Skull className="w-3.5 h-3.5 text-amber-400" />
-                擊殺狂暴綠水靈王 Boss
+                擊殺苔石巨像 Boss
               </span>
               <span className="font-black text-amber-300 font-mono">{stats.bossesKilled} 次</span>
             </div>
@@ -135,16 +135,16 @@ export const StatsModal: React.FC<StatsModalProps> = ({
                 傳奇神器狀態
               </span>
               <span className={`font-bold font-mono ${stats.hasSpecialGear ? 'text-amber-300' : 'text-zinc-500'}`}>
-                {stats.hasSpecialGear ? '★ 楓葉狂暴短刃 (已裝備) ★' : '未獲得 (擊敗Boss掉落)'}
+                {stats.hasSpecialGear ? '★ 星芽烈焰短刃 (已裝備) ★' : '未獲得 (擊敗Boss掉落)'}
               </span>
             </div>
 
             <div className="flex items-center justify-between py-1.5">
               <span className="text-zinc-400 flex items-center gap-1.5">
                 <Coins className="w-3.5 h-3.5 text-yellow-400" />
-                累計拾取楓幣
+                累計拾取星芽幣
               </span>
-              <span className="font-bold text-yellow-300 font-mono">{stats.totalMesosEarned.toLocaleString()} 楓幣</span>
+              <span className="font-bold text-yellow-300 font-mono">{stats.totalCoinsEarned.toLocaleString()} 星芽幣</span>
             </div>
 
             <div className="flex items-center justify-between py-1.5">

@@ -10,7 +10,7 @@ interface GameHeaderProps {
   onSummonBoss: () => void;
   onOpenStats: () => void;
   level: number;
-  mesos: number;
+  coins: number;
 }
 
 export const GameHeader: React.FC<GameHeaderProps> = ({
@@ -21,7 +21,7 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
   onSummonBoss,
   onOpenStats,
   level,
-  mesos,
+  coins,
 }) => {
   return (
     <header
@@ -31,19 +31,19 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
       {/* Map location & badge */}
       <div className="flex items-center gap-2.5">
         <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-red-600 flex items-center justify-center shadow-inner border border-amber-300/40 text-sm">
-          🍁
+          🌱
         </div>
         <div>
           <div className="flex items-center gap-2">
             <h1 className="font-bold text-amber-200 tracking-wide text-sm sm:text-base drop-shadow-sm font-['Noto_Sans_TC']">
-              弓箭手村郊外 · 綠水靈之森
+              星芽村郊外 · 苔光森林
             </h1>
             <span className="text-[11px] px-1.5 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-600/40 font-mono font-bold">
               Ch.1
             </span>
           </div>
           <p className="text-[11px] text-zinc-400 font-sans">
-            楓葉冒險者 Mini · 經典橫向卷軸動作
+            星芽冒險者 Mini · 原創橫向卷軸動作
           </p>
         </div>
       </div>
@@ -55,7 +55,7 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
           id="btn-summon-boss"
           type="button"
           onClick={onSummonBoss}
-          title="召喚綠水靈王 Boss"
+          title="召喚苔石巨像 Boss"
           className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold rounded-lg bg-gradient-to-r from-emerald-700 to-emerald-900 hover:from-emerald-600 hover:to-emerald-800 text-emerald-100 border border-emerald-400/50 shadow-sm active:scale-95 transition-all"
         >
           <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
