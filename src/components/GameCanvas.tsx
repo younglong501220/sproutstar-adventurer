@@ -1139,7 +1139,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   return (
     <div
       id="game-canvas-wrapper"
-      className="relative rounded-xl overflow-hidden shadow-2xl border-4 border-[#5c4033] bg-black max-w-full"
+      data-lf="frame" className="relative rounded-xl overflow-hidden shadow-2xl border-4 border-[#5c4033] bg-black max-w-full"
       style={{
         boxShadow: '0 20px 50px rgba(0,0,0,0.7), 0 0 0 2px #3e2723',
       }}

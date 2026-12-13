@@ -18,7 +18,7 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
   return (
     <div
       id="touch-controls"
-      className="w-full max-w-[800px] mt-3 flex items-center justify-between px-2 select-none md:hidden"
+      data-lf="controls" className="w-full max-w-[800px] mt-3 flex items-center justify-between px-2 select-none md:hidden"
     >
       {/* Directional Pad */}
       <div className="flex items-center gap-2">
