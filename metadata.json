@@ -1,6 +1,0 @@
-{
-  "name": "星芽冒險者 Mini - Sproutstar Adventurer",
-  "description": "原創 HTML5 橫向卷軸動作遊戲《星芽冒險者》：在苔光森林打倒苔團子、橡實兵、長耳跳跳兔與苔石巨像，收集星芽幣與傳說武器。",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
